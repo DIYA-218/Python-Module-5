@@ -31,6 +31,61 @@ To write a Python program that uses **Hierarchical Inheritance** to input and di
 5. Display collected information using class methods.
 
 ## Program
-Add code here
+```python
+class Details:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def getName(self):
+        return self.name
+
+    def getAge(self):
+        return self.age
+
+class Employee(Details):
+    def __init__(self, name, age, employee_id, department):
+        super().__init__(name, age)
+        self.employee_id = employee_id
+        self.department = department
+
+    def getEmployeeDetails(self):
+        print("Employee:", self.getName(), self.getAge(),
+              self.employee_id, self.department)
+
+class Patient(Details):
+    def __init__(self, name, age, patient_id, disease):
+        super().__init__(name, age)
+        self.patient_id = patient_id
+        self.disease = disease
+
+    def getPatientDetails(self):
+        print("Patient:", self.getName(), self.getAge(),
+              self.patient_id, self.disease)
+
+# Input order: name, age, ID, department or disease
+e = Employee(input(), int(input()), input(), input())
+p = Patient(input(), int(input()), input(), input())
+
+e.getEmployeeDetails()
+p.getPatientDetails()
+```
 ## Sample Output
+```text
+Input:
+Ravi
+30
+E101
+HR
+Meena
+25
+P202
+Fever
+
+Output:
+Employee: Ravi 30 E101 HR
+Patient: Meena 25 P202 Fever
+```
+## Result
+Thus, the Python program using Hierarchical Inheritance to display Employee and Patient details was written, executed and verified successfully.
 
